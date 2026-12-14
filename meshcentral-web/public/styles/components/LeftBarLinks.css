@@ -1,0 +1,51 @@
+/* **************************************************************** */
+/* Left Bar Links - custom links added to the left bar (MeshCentral "leftBarLinks") */
+#page_leftbar .lbcustom3,
+#page_leftbar .lbcustomadd3,
+#page_leftbar .lbcustomnewtab3 {
+	color: var(--bs-body-color) !important;
+}
+
+.night #page_leftbar .lbcustom3,
+.night #page_leftbar .lbcustomadd3,
+.night #page_leftbar .lbcustomnewtab3 {
+	color: #fff !important;
+}
+
+#page_leftbar .lbcustom3.lbbuttonsel2 {
+	color: var(--bs-primary) !important;
+}
+
+#page_leftbar .lbcustomsep3 {
+	background-color: color-mix(in lab, var(--bs-body-color) 25%, transparent);
+}
+
+.night #page_leftbar .lbcustomsep3 {
+	background-color: color-mix(in lab, #fff 25%, transparent);
+}
+
+#page_leftbar .lbcustomletter3,
+.lbcustomrowicon3.lbcustomletter3 {
+	background-color: var(--bs-primary) !important;
+	color: #fff !important;
+}
+
+#page_leftbar .lbcustomicon3wrap {
+	transition: all 0.2s ease;
+}
+
+#page_leftbar .lbcustom3:hover .lbcustomicon3wrap {
+	transform: scale(1.2);
+}
+
+#page_leftbar .lbcustomadd3 .svg-inline--fa {
+	transition: all 0.2s ease;
+}
+
+#page_leftbar .lbcustomadd3:hover .svg-inline--fa {
+	transform: scale(1.2);
+}
+
+.lbcustomrowsel3 {
+	outline-color: var(--bs-primary) !important;
+}
