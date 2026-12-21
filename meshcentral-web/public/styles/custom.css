@@ -3710,3 +3710,87 @@ body.fullscreen:not(.menu_stack) #column_l:has(
 .night .userDropdownMenuItem[onclick="handleUserMenuItem('logout')"]:hover {
         background-color: #652c2c !important;
 }
+
+/* **************************************************************** */
+/* Device Nesting (parent and child devices in the device list) */
+/* List view: expand/collapse box of a parent device, and a small diamond in front of each child device */
+#devs .deviceNestCell,
+#devs .deviceNestBranch,
+.night #devs .deviceNestCell,
+.night #devs .deviceNestBranch {
+    background: transparent !important;
+    background-color: transparent !important;
+    align-self: stretch !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#devs .deviceNestCell {
+    width: 1.4rem !important;
+}
+
+#devs .deviceNestBranch {
+    width: 2rem !important;
+}
+
+#devs .deviceNestBranch::after {
+    position: static !important;
+    flex-shrink: 0 !important;
+    margin: 0 0 0 0.85rem !important;
+    width: 0.4rem !important;
+    height: 0.4rem !important;
+    border-radius: 1px !important;
+    background-color: color-mix(in lab, currentColor 65%, transparent) !important;
+}
+
+.deviceNestToggle,
+.night .deviceNestToggle {
+    width: 0.9rem !important;
+    height: 0.9rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    font-size: 0.8rem !important;
+    border-radius: 0.2rem !important;
+    border: 1px solid color-mix(in lab, currentColor 55%, transparent) !important;
+    background-color: transparent !important;
+    color: inherit !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.deviceNestToggle:hover {
+    background-color: color-mix(in lab, currentColor 12%, transparent) !important;
+    border-color: currentColor !important;
+}
+
+/* Columns view: place the box under the checkbox */
+.deviceNestToggleTile {
+    position: absolute !important;
+    left: 0.25rem !important;
+    bottom: 0.3rem !important;
+}
+
+/* Child device count next to the parent device name */
+#devs .style10 .deviceNestCount,
+.deviceNestCount {
+    margin-left: 0.4rem !important;
+    margin-right: auto !important;
+    opacity: 0.6;
+    font-size: 0.85em !important;
+    color: inherit !important;
+}
+
+/* Columns view: child devices are indented with an accent bar */
+.deviceNestTile #devs .deviceNestBranchTile,
+.deviceNestTile .deviceNestBranchTile {
+    display: none !important;
+}
+
+.deviceNestTile > table {
+    border-left: 3px solid color-mix(in lab, currentColor 30%, transparent) !important;
+    border-radius: 0.25rem !important;
+}
