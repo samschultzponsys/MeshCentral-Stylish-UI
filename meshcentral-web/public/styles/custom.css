@@ -3713,7 +3713,7 @@ body.fullscreen:not(.menu_stack) #column_l:has(
 
 /* **************************************************************** */
 /* Device Nesting (parent and child devices in the device list) */
-/* List view: expand/collapse box of a parent device, and a small diamond in front of each child device */
+/* List view: expand/collapse box of a parent device, and a small marker (arrow, dash or diamond) in front of each child device */
 #devs .deviceNestCell,
 #devs .deviceNestBranch,
 .night #devs .deviceNestCell,
@@ -3743,6 +3743,24 @@ body.fullscreen:not(.menu_stack) #column_l:has(
     height: 0.4rem !important;
     border-radius: 1px !important;
     background-color: color-mix(in lab, currentColor 65%, transparent) !important;
+}
+
+#devs .deviceNestBranch.deviceNestMarker-dash::after {
+    width: 0.55rem !important;
+    height: 2px !important;
+    transform: none !important;
+}
+
+#devs .deviceNestBranch.deviceNestMarker-arrow::after {
+    content: '\21B3' !important;
+    margin-left: 0.6rem !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+    background-color: transparent !important;
+    color: color-mix(in lab, currentColor 65%, transparent) !important;
+    transform: none !important;
 }
 
 .deviceNestToggle,
