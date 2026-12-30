@@ -1,7 +1,8 @@
 /* **************************************************************** */
 /* Mobile Styles */
 
-@media (max-width: 769px) {
+/* Narrow windows on a computer. Phones use the mobile layout of MeshCentral, see below. */
+@media (max-width: 769px) and (pointer: fine) {
     #p15agentConsole {
         height: calc(100vh - 288px) !important;
         max-height: calc(100vh - 288px) !important;
@@ -154,4 +155,102 @@
 		top: 67px !important;
         right: 10px !important;
     }
+}
+
+/* Phones and unfolded phones: MeshCentral lays out the page (style-mobile.css), this adds the Stylish UI look.
+   is-wide = unfolded or landscape, is-short = landscape, in-device = a device is open */
+
+/* The top bar is only taller when there are history tabs to show, so they never cover the title */
+body.is-mobile:not(.is-short):has(.history-tab) {
+    --mob-head: 78px;
+}
+
+body.is-mobile:not(.is-short):has(.history-tab) #masthead {
+    padding-bottom: 30px !important;
+}
+
+body.is-mobile #masthead {
+    background-image: linear-gradient(90deg, var(--bs-primary) 66%, var(--bs-secondary) 133%) !important;
+    background-size: auto !important;
+}
+
+body.is-mobile #masthead::before {
+    height: 100%;
+    max-width: 60%;
+}
+
+body.is-mobile #history-tabs-wrapper {
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    transform: none;
+    overscroll-behavior-x: contain;
+}
+
+body.is-mobile.is-short #history-tabs-wrapper {
+    display: none !important;
+}
+
+body.is-mobile #history-tabs-wrapper::before,
+body.is-mobile #history-tabs-wrapper::after {
+    content: none;
+}
+
+body.is-mobile .history-tab {
+    --history-tab-base-width: 150px;
+    font-size: 12px;
+    font-weight: 400;
+    border-radius: 10px 10px 0 0;
+    transform: none;
+}
+
+body.is-mobile .history-tab.active {
+    font-size: 12px;
+    font-weight: 600;
+    transform: none;
+}
+
+/* There is no hover on a touch screen, always show the close buttons */
+body.is-mobile .history-tab .close-btn {
+    position: static;
+    flex: 0 0 28px;
+    width: 28px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+body.is-mobile .history-tab span:first-child {
+    padding-left: 0;
+}
+
+body.is-mobile .history-clear-btn,
+body.is-mobile #history-tabs-wrapper:hover .history-clear-btn {
+    width: 28px;
+    min-width: 28px;
+    height: 24px;
+    font-size: 11px;
+    color: #fff;
+    transform: none;
+}
+
+/* Bottom tab bar in the theme colors */
+body.is-mobile #MainSubMenuSpan,
+body.is-mobile #MeshSubMenuSpan,
+body.is-mobile #EventsSubMenuSpan,
+body.is-mobile #UserSubMenuSpan,
+body.is-mobile #UsersSubMenuSpan,
+body.is-mobile #ServerSubMenuSpan {
+    background-color: color-mix(in srgb, var(--bs-primary) 45%, #101216) !important;
+}
+
+body.is-mobile #MainSubMenu,
+body.is-mobile #MeshSubMenu,
+body.is-mobile #EventsSubMenu,
+body.is-mobile #UserSubMenu,
+body.is-mobile #UsersSubMenu,
+body.is-mobile #ServerSubMenu {
+    background-color: transparent !important;
 }
